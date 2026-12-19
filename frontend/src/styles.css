@@ -1,0 +1,164 @@
+:root {
+  --paper: #f4f1ea;
+  --paper-raised: #fbfaf6;
+  --paper-sunk: #ece8de;
+  --ink: #151412;
+  --ink-muted: #5d5a53;
+  --ink-subtle: #8e8a80;
+  --rule: #15141217;
+  --ember: #e5582b;
+  --sky: #bfd4ee;
+  --moss: #2f7a4c;
+  --clay: #b8402a;
+  --serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  min-height: 100vh;
+  background: radial-gradient(60rem 28rem at 50% 38%, color-mix(in srgb, var(--sky) 55%, transparent), transparent 70%);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+}
+.brand { font-weight: 500; display: flex; align-items: center; gap: 0.6rem; }
+.brand i { font-family: var(--serif); font-size: 1.25rem; }
+.logo {
+  width: 1.75rem; height: 1.75rem; border-radius: 0.5rem; background: var(--ink);
+  color: var(--paper); display: grid; place-items: center; font-size: 0.8rem;
+}
+.nav-right { display: flex; gap: 0.6rem; align-items: center; }
+
+.chip {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper-raised) 80%, transparent);
+  border: 0.8px solid var(--rule);
+}
+
+.hero {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 5rem;
+  text-align: center;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  padding: 0.3rem 0.75rem 0.3rem 0.35rem;
+  border-radius: 999px;
+  background: var(--paper-raised);
+  border: 0.8px solid var(--rule);
+}
+.pill b {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.4rem;
+}
+
+h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 8vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 1.5rem 0 1rem;
+}
+h1 em { font-style: italic; }
+
+.lede { color: var(--ink-muted); line-height: 1.6; margin: 0 auto 2.5rem; max-width: 30rem; }
+
+.card {
+  text-align: left;
+  background: var(--paper-raised);
+  border: 0.8px solid var(--rule);
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 2px #1514120d, 0 24px 48px -24px #15141226;
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-subtle);
+}
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+.stat { background: var(--paper); border: 0.8px solid var(--rule); border-radius: 1rem; padding: 0.9rem 1rem; }
+.stat .num { font-family: var(--serif); font-size: 2rem; line-height: 1.1; margin-top: 0.3rem; }
+.stat .num small { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-subtle); margin-left: 0.3rem; }
+
+.cooldown { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1rem; padding: 0 0.25rem; }
+.dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; margin-right: 0.5rem; background: var(--moss); }
+.dot.wait { background: var(--ember); }
+
+.btn {
+  font: 500 0.95rem var(--sans);
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  border-radius: 1.25rem;
+  padding: 0.65rem 1.5rem;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.block { width: 100%; padding: 0.9rem; }
+
+.link {
+  display: block;
+  margin: 0.9rem auto 0;
+  background: none;
+  border: 0;
+  font: 400 0.85rem var(--sans);
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link:hover { color: var(--ink); }
+
+.status {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  background: var(--paper);
+  border: 0.8px solid var(--rule);
+  border-radius: 0.9rem;
+  padding: 0.65rem 0.9rem;
+}
+.status.error { color: var(--clay); }
+
+.empty { text-align: center; padding: 1.25rem 0.5rem; }
+.empty p { color: var(--ink-muted); margin: 0 0 1.25rem; }

@@ -1,0 +1,2 @@
+- Always run `forge test` before declaring a task done.
+- Token must stay ~10 lines and import OpenZeppelin. Ask me before adding more.
