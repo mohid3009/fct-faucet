@@ -1,0 +1,7 @@
+# GitHub language stats: show Solidity + JavaScript only
+*.sol linguist-language=Solidity
+*.jsx linguist-language=JavaScript
+*.js linguist-language=JavaScript
+*.css linguist-detectable=false
+*.html linguist-detectable=false
+lib/** linguist-vendored
